@@ -1,11 +1,16 @@
+/* crude fix tables */
 table
 {
     width: 100% !important;
     font-size: 1rem !important;
 }
 
+/* crude fix tables */
 table th, table td
 {
     border: 1px solid !important;
     padding: 8px !important;
 }
+
+/* crude fix for odin highlighting bug */
+.chroma code.language-odin .nx { color: #f5a97f; }
