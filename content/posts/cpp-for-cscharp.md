@@ -1775,6 +1775,76 @@ List of function modifiers:
 
 Note that `const`, `volatile`, `&`, `&&` are only available on non-static member functions, and `override`, `final` apply to virtual member functions.
 
+## Name First Declaration Syntax
+
+The C and C++ declaration syntax is name first, meaning declaration mimics use, this creates weird looking syntax.
+
+- the `*` and `&` apply to whatever is to its right (ignoring whitespace)
+- the `const` applies to whatever it to its left unless there is only something to its right (ignoring whitespace)
+- normal func ptrs can not be const, but member func ptrs can be const
+- refs can not be const, and refs to refs are not allowed
+
+```cpp
+// these are the same
+const int x;
+int const x;
+
+// these are the same (* applies to whats to its right)
+const int *x;
+int const *x;
+
+// const applies to what is to its left
+int *const x;
+
+// the int is const, and the ptr to it is const
+int const *const x;
+const int *const x; // the same
+const int* const x; // the same
+
+// * applies to the right, const to the left
+int* *const x;
+int **const x;
+int *const *x;
+
+int *x; // int pointer
+int *x[5]; // array of ptrs
+int (*x)[5]; // ptr to array
+int *(*x)[5]; // ptr to array of ptrs
+int (**x)[5]; // ptr to ptr to array
+int **(x)[5]; // array of ptrs to ptrs
+
+int (*x)(); // ptr to func
+int *(*x)(); // ptr to func returning int ptr
+int (**x)(); // ptr to ptr to func
+int **(x)(); // func returning ptr to an ptr
+
+int (*x)(); // ptr to func
+int (&x)(); // ref to func
+int (*x)() const; // invalid: func ptr can not be const
+int (&x)() const; // invalid: func ref can not be const
+int (A::*x)() const; // valid: ptr to member func can be const
+int (A::&x)() const; // invalid: no member function reference declarator
+
+const int x(); // func returning const int
+int x() const; // valid only inside a class
+
+int &*x; // invalid: ptr to ref
+int *&x; // ref to ptr
+
+int &x[5]; // invalid: array of refs
+int &(x)[5]; // invalid: array of refs
+
+int &const x; // invalid: const cannot qualify a ref
+&const int x; // invalid: syntax
+int& &const x; // invalid: ref to ref
+
+// a * and & applies to whatever is directly to its right, a const applies to whatever is directly to its left
+// so put a space before * to make it clear
+// they mean the same but the first is more readable
+int *const *x;
+int* const* x;
+```
+
 ## Plain C Exclusive Features
 
 people often say that all C code is valid C++ code, but that is hardly true, there are many things C can do that C++ can not do.
