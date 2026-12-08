@@ -1775,9 +1775,9 @@ List of function modifiers:
 
 Note that `const`, `volatile`, `&`, `&&` are only available on non-static member functions, and `override`, `final` apply to virtual member functions.
 
-## Name First Declaration Syntax
+## Weird Declaration Syntax
 
-The C and C++ declaration syntax is name first, meaning declaration mimics use, this creates weird looking syntax.
+The C and C++ declaration syntax mimics use which makes it strange:
 
 - the `*` and `&` apply to whatever is to its right (ignoring whitespace)
 - the `const` applies to whatever it to its left unless there is only something to its right (ignoring whitespace)
@@ -1820,8 +1820,12 @@ int **(x)(); // func returning ptr to an ptr
 
 int (*x)(); // ptr to func
 int (&x)(); // ref to func
-int (*x)() const; // invalid: func ptr can not be const
-int (&x)() const; // invalid: func ref can not be const
+
+int (*x)() const; // invalid: const can only be to a member function
+int (&x)() const; // invalid: const can only be for a member function
+int (*const x)(); // valid: x itself is a const pointer to a function returning int
+int (&const x)(); // invalid: references cannot be const
+
 int (A::*x)() const; // valid: ptr to member func can be const
 int (A::&x)() const; // invalid: no member function reference declarator
 
